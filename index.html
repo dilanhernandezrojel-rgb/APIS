@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JsonPlaceholder</title>
+    <link rel="stylesheet" href="frontend/css/bootstrap.min.css">
+</head>
+<body class="bg-3">
+    <div class="container p-4 mt-5 card">
+        <div class="row">
+            <div class="col w-100 h-100 card mt-10">
+                <h2>Usuarios</h2>
+                <div id="users">
+                </div>
+            </div>
+            <div class="col card me-5 mx-2 overflow-y-scroll vh-100" id="contenido">
+                <div id="mas"></div><br>
+                <div class="bg-secondary form-control">Id</div><br>
+                <div id="id" class="form-control"></div><br>
+                <div class="bg-secondary form-control">Nombre</div><br>
+                <div id="name" class="form-control"></div><br>
+                <div class="bg-secondary form-control">Nombre de usuario</div><br>
+                <div id="username" class="form-control"></div><br>
+                <div class="bg-secondary form-control">Email</div><br>
+                <div id="email" class="form-control"></div><br>
+                <div>Direccion: </div>
+                <div class="card w-75 h-200 mt-3 mb-5 mx-1" id="direccion">
+                    <div class="bg-secondary form-control">Calle</div><br>
+                    <div id="street" class="form-control"></div><br>
+                    <div class="bg-secondary form-control">Habitacion</div><br>
+                    <div id="suite" class="form-control"></div><br>
+                    <div class="bg-secondary form-control">Ciudad</div><br>
+                    <div id="city" class="form-control"></div><br>
+                    <div class="bg-secondary form-control">Codigo postal</div><br>
+                    <div id="zipcode" class="form-control"></div><br>
+                    <div>Geolocalizacion: </div>
+                    <div class="navbar-brand card w-75 h-75 mt-3 mb-5 mx-2">
+                        <div class="bg-secondary form-control">Latitud</div><br>
+                        <div id="lat" class="form-control"></div><br>
+                        <div class="bg-secondary form-control">Longitud</div><br>
+                        <div id="lng" class="form-control"></div><br>
+                    </div>
+                </div><br>
+                <div class="bg-secondary form-control">Telefono</div><br>
+                <div id="phone" class="form-control"></div><br>
+                <div class="bg-secondary form-control">Sitio WEB</div><br>
+                <div id="website" class="form-control"></div><br>
+                <div>Compania</div>
+                <div class="card w-75 h-75 mt-3 mb-5 mx-1" id="direccion">
+                    <div class="bg-secondary form-control">Nombre</div><br>
+                    <div id="nameC" class="form-control"></div><br>
+                    <div class="bg-secondary form-control">Lema</div><br>
+                    <div id="catchphrase" class="form-control"></div><br>
+                    <div class="bg-secondary form-control">BS</div><br>
+                    <div id="bs" class="form-control"></div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <dialog class="dialog" id="obtenerPost" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Post</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body overflow-y-scroll vh-100">
+        <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>Id</td>
+                <td>Titulo</td>
+                <td>Post</td>
+                <td>Comentarios</td>
+            </tr>
+            <tbody id="obtenerposts">
+
+            </tbody>
+        </table>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+
+
+    <dialog class="dialog" id="obtenerComentarios" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Comentarios</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body overflow-y-scroll vh-100">
+            <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>Id</td>
+                <td>Nombre</td>
+                <td>E-mail</td>
+                <td>Comentario</td>
+            </tr>
+            <tbody id="obtenercomentarios">
+
+            </tbody>
+        </table>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+
+
+    <dialog class="dialog" id="obtenerAlbums" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Albums</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body overflow-y-scroll vh-100">
+            <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>Id</td>
+                <td>Nombre</td>
+                <td>Fotos</td>
+            </tr>
+            <tbody id="obteneralbums">
+
+            </tbody>
+            </table>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+
+
+    <dialog class="dialog" id="obtenerFotos" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Fotos</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body overflow-y-scroll vh-100">
+            <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>Id</td>
+                <td>Titulo</td>
+                <td>url</td>
+                <td>thumbnailUrl</td>
+            </tr>
+            <tbody id="obtenerphotos">
+
+            </tbody>
+            </table>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+
+
+    <dialog class="dialog" id="obtenerTodos" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Todos</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body overflow-y-scroll vh-100">
+            <table class="table table-striped table-hover mt-3">
+            <tr class="text-center">
+                <td>Id</td>
+                <td>Titulo</td>
+                <td>Completado</td>
+            </tr>
+            <tbody id="obtenertodos">
+
+            </tbody>
+            </table>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        </div>
+    </dialog>
+
+
+    <script src="app.js"></script>
+    <script type="module" src="frontend/js/bootstrap.bundle.min.js"></script>
+    <script src="frontend/js/sweetalert2.all.min.js"></script>
+</body>
+</body>
+</html>
