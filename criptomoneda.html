@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="frontend/css/bootstrap.min.css">
+    <link rel="stylesheet" href="frontend/css/styles.css">
+</head>
+<body>
+    <div class="row">
+            <div class="col w-100 h-100 card mt-10">
+                <h2>Rick and Morty</h2>
+                <h4>Personajes</h4>
+                <div id="Personajes"></div>
+                <h4>Episodios</h4>
+                <div id="Episodios"></div>
+                <h4>Locaciones</h4>
+                <div id="Locaciones"></div>
+            </div>
+            <div class="col card me-5 mx-2 overflow-y-scroll vh-100" id="contenido">
+                <h2>Pagina</h2>
+                <br>
+                <select name="pagina" id="pagina" onchange="apiRick(this.value)" class="form-control text-center">
+                    <script>
+                        for (let i = 1; i <= 42; i++) {
+                            document.write(`<option value="${i}">${i}</option>`)
+                        }
+                    </script>
+                </select>
+                <br>
+                <div id="resultado"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="app4.js"></script>
+    <script type="module" src="frontend/js/bootstrap.bundle.min.js"></script>
+    <script src="frontend/js/sweetalert2.all.min.js"></script>
+</body>
+</html>

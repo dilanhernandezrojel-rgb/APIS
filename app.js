@@ -185,8 +185,7 @@ async function obtenerFotos(pos){
                 <tr class="text-center">
                     <td><b>${photos.id}</b></td>
                     <td><b>${photos.title}</b></td>
-                    <td><b>${photos.url}</b></td>
-                    <td><b>${photos.thumbnailUrl}</b></td>
+                    <td><img src="${photos.url}" height="100px" width="100px"></img></td>
                 </tr>
             `;
 
